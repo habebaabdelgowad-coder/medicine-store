@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Availability | Online Medicine</title>
+<link href="/static/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+<link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-brand">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">Online Medicine</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menu"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="review.html">Prescriptions</a></li><li class="nav-item"><a class="nav-link active" href="availability.html">Availability</a></li><li class="nav-item"><a class="nav-link" href="login.html">Log out</a></li></ul></div>
+  </div>
+</nav>
+<main class="container py-4">
+<div class="card shadow-sm border-0 "><div class="card-body">
+<h1 class="h3">Medicine availability</h1><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Medicine</th><th>Status</th></tr></thead><tbody id="rows"><tr><td>Paracetamol 500 mg</td><td><select class="form-select" aria-label="Status" onchange="msg.classList.remove('d-none')"><option>In stock</option><option>Low stock</option><option>Out of stock</option></select></td></tr><tr><td>Vitamin C 1000 mg</td><td><select class="form-select" aria-label="Status" onchange="msg.classList.remove('d-none')"><option>In stock</option><option>Low stock</option><option>Out of stock</option></select></td></tr><tr><td>Amoxicillin 500 mg</td><td><select class="form-select" aria-label="Status" onchange="msg.classList.remove('d-none')"><option>In stock</option><option>Low stock</option><option>Out of stock</option></select></td></tr></tbody></table></div><div id="msg" class="alert alert-success d-none">Availability updated (demo).</div>
+</div></div>
+
+</main>
+<script src="/static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medicine details | Online Medicine</title>
+<link href="/static/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+<link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-brand">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">Online Medicine</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menu"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link" href="search.html">Medicines</a></li><li class="nav-item"><a class="nav-link" href="chatbot.html">Chatbot</a></li><li class="nav-item"><a class="nav-link" href="prescription.html">Prescription</a></li><li class="nav-item"><a class="nav-link" href="orders.html">My Orders</a></li><li class="nav-item"><a class="nav-link" href="cart.html">Cart</a></li><li class="nav-item"><a class="nav-link" href="login.html">Login</a></li></ul></div>
+  </div>
+</nav>
+<main class="container py-4">
+<div class="row justify-content-center"><div class="col-lg-8">
+<div class="card shadow-sm border-0 "><div class="card-body">
+<h1 class="h3" id="n"></h1><p id="d"></p><p><b>Price:</b> EGP <span id="p"></span><br><b>Availability:</b> <span id="s"></span></p><p>Usage: follow the leaflet or ask your pharmacist.</p><a id="btn" class="btn btn-brand"></a>
+</div></div>
+</div></div>
+</main>
+<script src="/static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="/static/js/meds.js"></script>
+<script>
+const id = Number(new URLSearchParams(location.search).get('id')) || 0;
+const [name, price, rx, desc] = meds[id] || meds[0];
+for (const [k, v] of Object.entries({n: name, p: price, d: desc, s: rx ? 'Prescription needed' : 'In stock'}))
+  document.getElementById(k).textContent = v;
+const btn = document.getElementById('btn');
+if (conflicts(name).length) document.getElementById('d').insertAdjacentHTML('afterend', '<div class="alert alert-danger">Allergy warning: this medicine conflicts with your recorded allergies.</div>');
+btn.textContent = rx ? 'Upload prescription' : 'Add to cart';
+btn.href = rx ? 'prescription.html' : 'cart.html';
+if (!rx) btn.onclick = () => {
+  const cart = JSON.parse(localStorage.getItem('cart') || '{}');
+  cart[name] = Math.min(10, (cart[name] || 0) + 1);
+  localStorage.setItem('cart', JSON.stringify(cart));
+};
+</script>
+</body>
+</html>

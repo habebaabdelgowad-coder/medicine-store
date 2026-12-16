@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cart | Online Medicine</title>
+<link href="/static/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+<link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-brand">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">Online Medicine</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menu"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link" href="search.html">Medicines</a></li><li class="nav-item"><a class="nav-link" href="chatbot.html">Chatbot</a></li><li class="nav-item"><a class="nav-link" href="prescription.html">Prescription</a></li><li class="nav-item"><a class="nav-link" href="orders.html">My Orders</a></li><li class="nav-item"><a class="nav-link active" href="cart.html">Cart</a></li><li class="nav-item"><a class="nav-link" href="login.html">Login</a></li></ul></div>
+  </div>
+</nav>
+<main class="container py-4">
+<div class="card shadow-sm border-0 "><div class="card-body">
+<h1 class="h3">Your cart</h1><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Product</th><th>Price</th><th style="width:110px">Qty</th><th>Subtotal</th><th></th></tr></thead><tbody></tbody></table></div><div id="safe" class="alert alert-danger d-none"></div><p>Delivery: EGP 25</p><h2 class="h4">Total: EGP <span id="t"></span></h2><a id="go" class="btn btn-brand" href="checkout.html">Checkout</a>
+</div></div>
+
+</main>
+<script src="/static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="/static/js/meds.js"></script>
+<script>
+const cart = JSON.parse(localStorage.getItem('cart') || '{}');
+const body = document.querySelector('tbody');
+function render() {
+  let total = 0;
+  body.innerHTML = '';
+  for (const [name, qty] of Object.entries(cart)) {
+    const med = meds.find(m => m[0] === name);
+    if (!med) continue;
+    total += med[1] * qty;
+    const tr = body.insertRow();
+    tr.innerHTML = `<td>${med[0]}</td><td>EGP ${med[1]}</td><td><input type="number" class="form-control" value="${qty}" min="1" max="10" aria-label="Quantity"></td><td>EGP ${med[1] * qty}</td><td><button class="btn btn-sm btn-outline-danger">Remove</button></td>`;
+    tr.querySelector('input').onchange = e => {
+      cart[name] = Math.min(10, Math.max(1, Math.floor(e.target.value) || 1));
+      save();
+    };
+    tr.querySelector('button').onclick = () => { delete cart[name]; save(); };
+  }
+  const bad = Object.keys(cart).filter(n => conflicts(n).length);
+  const safe = document.getElementById('safe');
+  safe.textContent = 'Allergy warning: ' + bad.join(', ') + ' conflicts with your recorded allergies.';
+  safe.classList.toggle('d-none', !bad.length);
+  const empty = !body.rows.length;
+  if (empty) body.innerHTML = '<tr><td colspan="5">Your cart is empty. <a href="search.html">Browse medicines</a></td></tr>';
+  document.getElementById('t').textContent = empty ? 0 : total + 25;
+  document.getElementById('go').classList.toggle('disabled', empty);
+}
+function save() {
+  localStorage.setItem('cart', JSON.stringify(cart));
+  render();
+}
+render();
+</script>
+</body>
+</html>

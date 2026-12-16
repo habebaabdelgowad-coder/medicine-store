@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review prescriptions | Online Medicine</title>
+<link href="/static/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+<link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-brand">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">Online Medicine</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menu"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link active" href="review.html">Prescriptions</a></li><li class="nav-item"><a class="nav-link" href="availability.html">Availability</a></li><li class="nav-item"><a class="nav-link" href="login.html">Log out</a></li></ul></div>
+  </div>
+</nav>
+<main class="container py-4">
+<h1 class="h3">Review prescriptions</h1><div id="list"></div>
+</main>
+<script src="/static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script>
+const list = JSON.parse(localStorage.getItem('rx') || '[]');
+const box = document.getElementById('list');
+function render() {
+  box.innerHTML = list.length ? '' : '<p>No prescription requests yet.</p>';
+  list.forEach(x => {
+    const c = document.createElement('div');
+    c.className = 'card shadow-sm border-0 mb-3';
+    const open = x.status === 'Under review';
+    c.innerHTML = `<div class="card-body"><h2 class="h5">Request ${x.id}</h2><p class="name"></p>
+      ${x.image ? `<img src="${x.image}" alt="Prescription" class="img-fluid border mb-2" style="max-height:420px">` : ''}
+      <div class="alert alert-warning">Customer allergies: <b>${x.allergies || 'Not recorded'}</b></div>
+      ${open ? '<input class="form-control mb-2" placeholder="Rejection reason" aria-label="Rejection reason"><button class="btn btn-success me-2 ok">Approve</button><button class="btn btn-outline-danger no">Reject</button>' : ''}
+      <p class="fw-bold mt-2 mb-0">Status: ${x.status}</p></div>`;
+    c.querySelector('.name').textContent = 'File: ' + x.file;
+    const done = (status, reason) => {
+      Object.assign(x, { status, reason });
+      localStorage.setItem('rx', JSON.stringify(list));
+      render();
+    };
+    if (open) {
+      c.querySelector('.ok').onclick = () => done('Approved', '');
+      c.querySelector('.no').onclick = () => {
+        const input = c.querySelector('input');
+        if (!input.value.trim()) return input.focus();
+        done('Rejected', input.value.replace(/[<>]/g, ''));
+      };
+    }
+    box.prepend(c);
+  });
+}
+render();
+</script>
+</body>
+</html>

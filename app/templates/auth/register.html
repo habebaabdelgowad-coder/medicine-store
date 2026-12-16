@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register | Online Medicine</title>
+<link href="/static/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+<link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-brand">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">Online Medicine</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menu"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link" href="search.html">Medicines</a></li><li class="nav-item"><a class="nav-link" href="chatbot.html">Chatbot</a></li><li class="nav-item"><a class="nav-link" href="prescription.html">Prescription</a></li><li class="nav-item"><a class="nav-link" href="orders.html">My Orders</a></li><li class="nav-item"><a class="nav-link" href="cart.html">Cart</a></li><li class="nav-item"><a class="nav-link" href="login.html">Login</a></li></ul></div>
+  </div>
+</nav>
+<main class="container py-4">
+<div class="row justify-content-center"><div class="col-lg-6">
+<div class="card shadow-sm border-0 "><div class="card-body">
+<h1 class="h3">Create account</h1><form id="reg"><label class="form-label w-100 mb-3">Full name<input type="text" class="form-control mt-1"  required></label>
+<label class="form-label w-100 mb-3">Email<input type="email" class="form-control mt-1"  required></label>
+<label class="form-label w-100 mb-3">Phone<input type="tel" class="form-control mt-1"  required></label>
+<label class="form-label w-100 mb-3">Password<input type="password" class="form-control mt-1" minlength="8" required></label>
+<label class="form-label w-100 mb-3">Allergies (optional)<input class="form-control mt-1" placeholder="e.g. Penicillin"></label><button class="btn btn-brand w-100">Register</button></form>
+</div></div>
+</div></div>
+</main>
+<script src="/static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script>
+reg.onsubmit = e => {
+  e.preventDefault();
+  const email = reg.querySelector('[type=email]').value.trim().toLowerCase();
+  const users = JSON.parse(localStorage.getItem('users') || '{}');
+  if (users[email]) return alert('This email is already registered.');
+  users[email] = reg.querySelector('[type=password]').value;
+  localStorage.setItem('users', JSON.stringify(users));
+  location.href = 'login.html';
+};
+</script>
+</body>
+</html>

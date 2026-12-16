@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My orders | Online Medicine</title>
+<link href="/static/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+<link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-brand">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">Online Medicine</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menu"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link" href="search.html">Medicines</a></li><li class="nav-item"><a class="nav-link" href="chatbot.html">Chatbot</a></li><li class="nav-item"><a class="nav-link" href="prescription.html">Prescription</a></li><li class="nav-item"><a class="nav-link active" href="orders.html">My Orders</a></li><li class="nav-item"><a class="nav-link" href="cart.html">Cart</a></li><li class="nav-item"><a class="nav-link" href="login.html">Login</a></li></ul></div>
+  </div>
+</nav>
+<main class="container py-4">
+<h1 class="h3">My orders</h1><div id="list"></div>
+</main>
+<script src="/static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script>
+const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+const steps = ['Confirmed', 'Preparing', 'Out for delivery', 'Delivered'];
+function render() {
+  list.innerHTML = orders.length ? '' : '<p>No orders yet. <a href="search.html">Browse medicines</a></p>';
+  orders.forEach(o => {
+    const c = document.createElement('div');
+    c.className = 'card shadow-sm border-0 mb-3';
+    const off = o.step < 0;
+    const locked = off || o.step >= 2;
+    c.innerHTML = `<div class="card-body"><h2 class="h5">Order ${o.id}</h2><p>${o.items.join(', ')}</p>
+      <div class="progress mb-2"><div class="progress-bar bg-success" style="width:${(o.step + 1) * 25}%"></div></div>
+      <p>Status: <b>${off ? 'Cancelled' : steps[o.step]}</b></p>
+      <button class="btn btn-outline-secondary me-2 next" ${off || o.step === 3 ? 'disabled' : ''}>Next status (demo)</button>
+      <button class="btn btn-danger cancel" ${locked ? 'disabled' : ''}>Cancel order</button></div>`;
+    const update = step => { o.step = step; localStorage.setItem('orders', JSON.stringify(orders)); render(); };
+    c.querySelector('.next').onclick = () => update(o.step + 1);
+    c.querySelector('.cancel').onclick = () => update(-1);
+    list.prepend(c);
+  });
+}
+const list = document.getElementById('list');
+render();
+</script>
+</body>
+</html>

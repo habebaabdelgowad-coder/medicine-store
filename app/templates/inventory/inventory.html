@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medicine inventory | Online Medicine</title>
+<link href="/static/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+<link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-brand">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">Online Medicine</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menu"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="users.html">Users</a></li><li class="nav-item"><a class="nav-link" href="roles.html">Roles</a></li><li class="nav-item"><a class="nav-link active" href="inventory.html">Inventory</a></li><li class="nav-item"><a class="nav-link" href="monitor.html">Orders</a></li><li class="nav-item"><a class="nav-link" href="login.html">Log out</a></li></ul></div>
+  </div>
+</nav>
+<main class="container py-4">
+<div class="card shadow-sm border-0 "><div class="card-body">
+<h1 class="h3" >Medicine inventory</h1><form id="add" class="row g-2 mb-3"><div class="col-md"><input class="form-control" placeholder="Medicine" aria-label="Medicine" required></div><div class="col-md"><input class="form-control" placeholder="Price (EGP)" aria-label="Price (EGP)" required></div><div class="col-md"><input class="form-control" placeholder="Stock" aria-label="Stock" required></div><div class="col-md-auto"><button class="btn btn-brand">Add</button></div></form><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Medicine</th><th>Price (EGP)</th><th>Stock</th><th>Actions</th></tr></thead><tbody id="rows"><tr><td>Paracetamol 500 mg</td><td>25</td><td>120</td></tr><tr><td>Vitamin C 1000 mg</td><td>90</td><td>40</td></tr></tbody></table></div>
+</div></div>
+
+</main>
+<script src="/static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script>
+function buttons(tr) {
+  const td = tr.insertCell();
+  const make = (text, style, action) => {
+    const b = document.createElement('button');
+    b.className = 'btn btn-sm me-1 btn-outline-' + style;
+    b.textContent = text;
+    b.onclick = () => action(b);
+    td.append(b);
+  };
+  make('Edit', 'secondary', b => {
+    const cells = [...tr.cells].slice(0, -1);
+    const editing = b.textContent === 'Edit';
+    cells.forEach(c => c.contentEditable = editing);
+    b.textContent = editing ? 'Save' : 'Edit';
+    if (editing) cells[0].focus();
+  });
+  if (document.body.querySelector('[data-toggle]')) make('Deactivate', 'warning', b => {
+    const off = tr.classList.toggle('table-secondary');
+    b.textContent = off ? 'Activate' : 'Deactivate';
+  });
+  make('Delete', 'danger', () => confirm('Delete this item?') && tr.remove());
+}
+document.querySelectorAll('#rows tr').forEach(buttons);
+add.onsubmit = e => {
+  e.preventDefault();
+  const tr = rows.insertRow();
+  add.querySelectorAll('input, select').forEach(i => tr.insertCell().textContent = i.value);
+  buttons(tr);
+  add.reset();
+};
+</script>
+</body>
+</html>

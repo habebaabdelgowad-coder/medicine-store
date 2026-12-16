@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allergies | Online Medicine</title>
+<link href="/static/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+<link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-brand">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">Online Medicine</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menu"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link" href="search.html">Medicines</a></li><li class="nav-item"><a class="nav-link" href="chatbot.html">Chatbot</a></li><li class="nav-item"><a class="nav-link" href="prescription.html">Prescription</a></li><li class="nav-item"><a class="nav-link" href="orders.html">My Orders</a></li><li class="nav-item"><a class="nav-link" href="cart.html">Cart</a></li><li class="nav-item"><a class="nav-link active" href="login.html">Login</a></li></ul></div>
+  </div>
+</nav>
+<main class="container py-4">
+<div class="row justify-content-center"><div class="col-lg-6"><div class="card shadow-sm border-0"><div class="card-body"><h1 class="h3">Your drug allergies</h1><p>Are you allergic to any active ingredient?</p><form id="al"><div class="form-check"><input class="form-check-input" type="checkbox" value="Penicillin" id="Penicillin"><label class="form-check-label" for="Penicillin">Penicillin</label></div><div class="form-check"><input class="form-check-input" type="checkbox" value="Amoxicillin" id="Amoxicillin"><label class="form-check-label" for="Amoxicillin">Amoxicillin</label></div><div class="form-check"><input class="form-check-input" type="checkbox" value="Ibuprofen" id="Ibuprofen"><label class="form-check-label" for="Ibuprofen">Ibuprofen</label></div><div class="form-check"><input class="form-check-input" type="checkbox" value="Paracetamol" id="Paracetamol"><label class="form-check-label" for="Paracetamol">Paracetamol</label></div><div class="form-check"><input class="form-check-input" type="checkbox" value="Azithromycin" id="Azithromycin"><label class="form-check-label" for="Azithromycin">Azithromycin</label></div><div class="form-check"><input class="form-check-input" type="checkbox" value="Cetirizine" id="Cetirizine"><label class="form-check-label" for="Cetirizine">Cetirizine</label></div><div class="form-check"><input class="form-check-input" type="checkbox" value="Omeprazole" id="Omeprazole"><label class="form-check-label" for="Omeprazole">Omeprazole</label></div><div class="form-check"><input class="form-check-input" type="checkbox" value="Metformin" id="Metformin"><label class="form-check-label" for="Metformin">Metformin</label></div><label class="form-label w-100 mt-3">Other (separate with commas)<input id="other" class="form-control mt-1"></label><div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="none"><label class="form-check-label" for="none">I have no known drug allergies</label></div><div id="bad" class="alert alert-danger d-none">Choose your allergies, or confirm you have none.</div><button class="btn btn-brand w-100">Save and continue</button></form></div></div></div></div>
+</main>
+<script src="/static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script>
+al.onsubmit = e => {
+  e.preventDefault();
+  const picked = [...al.querySelectorAll('input[value]:checked')].map(i => i.value);
+  picked.push(...other.value.split(',').map(x => x.replace(/[<>]/g, '').trim()).filter(Boolean));
+  const no = document.getElementById('none').checked;
+  if (no === picked.length > 0) return bad.classList.remove('d-none');
+  localStorage.setItem('allergies', JSON.stringify(picked));
+  location.href = 'index.html';
+};
+</script>
+</body>
+</html>

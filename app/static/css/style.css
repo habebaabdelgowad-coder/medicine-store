@@ -1,0 +1,6 @@
+:root { --brand: #0B4F4A; }
+.bg-brand { background: var(--brand); }
+.btn-brand { background: var(--brand); color: #fff; }
+.btn-brand:hover, .btn-brand:focus { background: #083a36; color: #fff; }
+.hero { background: #D5ECE5; border-radius: 1rem; }
+h1, h2 { color: var(--brand); }

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment result | Online Medicine</title>
+<link href="/static/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+<link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-brand">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">Online Medicine</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menu"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link" href="search.html">Medicines</a></li><li class="nav-item"><a class="nav-link" href="chatbot.html">Chatbot</a></li><li class="nav-item"><a class="nav-link" href="prescription.html">Prescription</a></li><li class="nav-item"><a class="nav-link" href="orders.html">My Orders</a></li><li class="nav-item"><a class="nav-link" href="cart.html">Cart</a></li><li class="nav-item"><a class="nav-link" href="login.html">Login</a></li></ul></div>
+  </div>
+</nav>
+<main class="container py-4">
+<div class="row justify-content-center"><div class="col-lg-6">
+<div class="card shadow-sm border-0 text-center"><div class="card-body">
+<h1 class="h3" id="h"></h1><p id="x"></p><a id="a" class="btn btn-brand"></a>
+</div></div>
+</div></div>
+</main>
+<script src="/static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script>
+const status = new URLSearchParams(location.search).get('status');
+const ref = (JSON.parse(localStorage.getItem('orders') || '[]').pop() || {}).id || '';
+const view = {
+  success: ['Order confirmed', 'Reference number: ' + ref, 'orders.html', 'Track order'],
+  pending: ['Payment pending', 'Order ' + ref + ' was created.', 'orders.html', 'Track order'],
+  failed: ['Payment failed', 'Try again or choose another method.', 'checkout.html', 'Retry']
+}[status] || ['No payment yet', 'Go to your cart first.', 'cart.html', 'Cart'];
+[h.textContent, x.textContent, a.href, a.textContent] = view;
+</script>
+</body>
+</html>

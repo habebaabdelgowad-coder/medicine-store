@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chatbot | Online Medicine</title>
+<link href="/static/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+<link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-brand">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">Online Medicine</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menu"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link" href="search.html">Medicines</a></li><li class="nav-item"><a class="nav-link active" href="chatbot.html">Chatbot</a></li><li class="nav-item"><a class="nav-link" href="prescription.html">Prescription</a></li><li class="nav-item"><a class="nav-link" href="orders.html">My Orders</a></li><li class="nav-item"><a class="nav-link" href="cart.html">Cart</a></li><li class="nav-item"><a class="nav-link" href="login.html">Login</a></li></ul></div>
+  </div>
+</nav>
+<main class="container py-4">
+<div class="row justify-content-center"><div class="col-lg-8">
+<div class="card shadow-sm border-0 "><div class="card-body">
+<h1 class="h3">Symptom chatbot</h1><div class="alert alert-warning">General guidance only, not a medical diagnosis. In an emergency, go to a hospital.</div><div id="chat" class="border rounded p-3 mb-3 overflow-auto" style="height:300px">Hello! Describe your symptoms.</div><form id="f" class="input-group"><input id="m" class="form-control" aria-label="Message" required><button class="btn btn-brand">Send</button></form>
+</div></div>
+</div></div>
+</main>
+<script src="/static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script>
+const chat = document.getElementById('chat');
+function add(text) {
+  const p = document.createElement('p');
+  p.textContent = text;
+  p.dir = 'auto';
+  chat.append(p);
+  chat.scrollTop = chat.scrollHeight;
+}
+// Demo rules: [keywords, English reply, Arabic reply]
+const rules = [
+  [/breath|chest pain|نفس|صدري/i, 'This may be an emergency. Go to a hospital now.', 'ده ممكن يكون طارئ، روح المستشفى فورًا.'],
+  [/cough|كحة|كحه|سعال/i, 'For a dry cough, dextromethorphan is commonly used; for a cough with mucus, guaifenesin. Ask a pharmacist first. See a doctor if it lasts over 3 weeks.', 'للكحة الناشفة بيستخدم عادة dextromethorphan، وللكحة ببلغم guaifenesin. اسأل الصيدلي الأول، ولو استمرت أكتر من 3 أسابيع روح لدكتور.'],
+  [/cold|flu|برد|زكام|انفلونزا/i, 'Rest and drink fluids. A pharmacist can suggest a suitable cold remedy. See a doctor if symptoms get worse.', 'ارتاح واشرب سوائل، والصيدلي يقدر يرشحلك دوا برد مناسب. لو الأعراض زادت روح لدكتور.'],
+  [/headache|fever|صداع|سخونية|حرارة/i, 'Paracetamol is commonly used. Ask a pharmacist first, and see a doctor if symptoms persist.', 'بيستخدم عادة paracetamol. اسأل الصيدلي الأول، ولو الأعراض استمرت روح لدكتور.']
+];
+document.getElementById('f').onsubmit = e => {
+  e.preventDefault();
+  const m = document.getElementById('m');
+  const text = m.value;
+  const arabic = /[\u0600-\u06FF]/.test(text);
+  const rule = rules.find(r => r[0].test(text));
+  add('You: ' + text);
+  add('Bot: ' + (rule ? rule[arabic ? 2 : 1]
+    : arabic ? 'اكتب العرض اللي عندك، زي: كحة، برد، صداع أو سخونية.'
+             : 'Tell me your symptom, for example: cough, cold, headache or fever.'));
+  m.value = '';
+};
+</script>
+</body>
+</html>
